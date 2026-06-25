@@ -1,0 +1,24 @@
+# Ethereum-2 full node — one command to boot:
+#
+#   cp .env.example .env && docker compose up -d
+#
+# The node initializes genesis on first start and syncs against the public bootnode.
+services:
+  node:
+    build: .
+    image: ethereum-2/node:1.12.23
+    container_name: ethereum2-node
+    restart: unless-stopped
+    env_file: .env
+    stop_grace_period: 3m
+    ports:
+      # P2P — exposed so peers can reach you (forward this on your router if you can).
+      - "${P2P_PORT:-30303}:${P2P_PORT:-30303}/tcp"
+      - "${P2P_PORT:-30303}:${P2P_PORT:-30303}/udp"
+      # JSON-RPC — published to localhost only. Only reachable when RPC_ENABLED=true.
+      - "127.0.0.1:${RPC_PORT:-8545}:${RPC_PORT:-8545}"
+    volumes:
+      - ethereum2-data:/data
+
+volumes:
+  ethereum2-data:

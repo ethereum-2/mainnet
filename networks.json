@@ -1,0 +1,19 @@
+{
+  "name": "Ethereum-2",
+  "chain": "ETH2",
+  "shortName": "eth2",
+  "chainId": 588588,
+  "networkId": 588588,
+  "consensus": "pow-ethash",
+  "nativeCurrency": { "name": "Ethereum-2", "symbol": "ETH2", "decimals": 18 },
+  "rpc": ["https://rpc.ethereum-2.org"],
+  "faucets": [],
+  "infoURL": "https://ethereum-2.org",
+  "explorers": [
+    { "name": "Blockscout", "url": "https://explorer.ethereum-2.org", "standard": "EIP3091" }
+  ],
+  "genesisHash": "0x10c89ff29f807c01de526209dbdb541d4e00390d5076fdf53b6e49f7d923275a",
+  "bootnodes": [
+    "enode://6ec5f44befef4af2155caf82205bdab46677c64457bbbb95758ca50407352c19d7b611352ff8151ed8ed1ee9d9ac6aa267b34a72afeb1121d83f4d3870229494@185.194.219.116:30303"
+  ]
+}

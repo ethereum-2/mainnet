@@ -1,0 +1,35 @@
+# Ethereum-2 mainnet — full node configuration (CoreGeth)
+# Safe to use as-is. Command-line flags (and the Docker entrypoint) override
+# anything set here. RPC is OFF by default; see docs/RUN-A-NODE.md to enable it.
+
+[Eth]
+NetworkId = 588588
+SyncMode = "full"
+
+[Eth.Ethash]
+CacheDir = "ethash"
+CachesInMem = 2
+CachesOnDisk = 3
+DatasetsInMem = 1
+DatasetsOnDisk = 2
+
+[Node]
+DataDir = "./ethereum2-data"
+IPCPath = "geth.ipc"
+# RPC disabled by default (empty Host). Enable explicitly and bind to localhost.
+HTTPHost = ""
+HTTPPort = 8545
+HTTPModules = ["eth", "net", "web3"]
+HTTPVirtualHosts = ["localhost"]
+WSHost = ""
+WSPort = 8546
+WSModules = ["eth", "net", "web3"]
+
+[Node.P2P]
+MaxPeers = 50
+NoDiscovery = false
+DiscoveryV4 = true
+ListenAddr = ":30303"
+# The ethereum-2 public bootnode (discovery anchor).
+BootstrapNodes = ["enode://6ec5f44befef4af2155caf82205bdab46677c64457bbbb95758ca50407352c19d7b611352ff8151ed8ed1ee9d9ac6aa267b34a72afeb1121d83f4d3870229494@185.194.219.116:30303"]
+StaticNodes    = ["enode://6ec5f44befef4af2155caf82205bdab46677c64457bbbb95758ca50407352c19d7b611352ff8151ed8ed1ee9d9ac6aa267b34a72afeb1121d83f4d3870229494@185.194.219.116:30303"]

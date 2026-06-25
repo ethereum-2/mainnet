@@ -1,0 +1,25 @@
+# --- secrets: never commit ---
+github_pat
+.env
+*.key
+*.pem
+keystore/
+*keystore*
+*password*
+
+# --- node runtime data ---
+ethereum2-data/
+data/
+*.ipc
+
+# --- client binary: distributed via GitHub Releases, not git ---
+/bin/
+release/
+geth
+
+# --- local build refs pulled from the server ---
+.ref-*.toml
+
+# --- os cruft ---
+.DS_Store
+Thumbs.db
