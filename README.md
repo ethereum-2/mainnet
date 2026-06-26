@@ -1,9 +1,9 @@
-# Ethereum-2 — mainnet node package
+# Ethereum1 — mainnet node package
 
-Everything you need to **run a node on the Ethereum-2 network** and sync the chain from
+Everything you need to **run a node on the Ethereum1 network** and sync the chain from
 genesis. Clone it, run one command, and you're a peer.
 
-Ethereum-2 is a custom Proof-of-Work EVM blockchain. The node software is
+Ethereum1 is a custom Proof-of-Work EVM blockchain. The node software is
 [CoreGeth](https://github.com/etclabscore/core-geth) (unmodified) plus this network's
 genesis and bootnode configuration.
 
@@ -13,9 +13,9 @@ genesis and bootnode configuration.
 |---|---|
 | Network / Chain ID | **588588** |
 | Consensus | Proof-of-Work, Ethash (ETChash family, pre-ECIP-1099, epoch length 30000) |
-| Block reward | 5.0 ETH2 |
+| Block reward | 5.0 ETH1 |
 | Block gas limit | 30,000,000 |
-| Currency symbol | ETH2 (18 decimals) |
+| Currency symbol | ETH1 (18 decimals) |
 | All EIPs active at | block 0 |
 | Genesis hash | `0x10c89ff29f807c01de526209dbdb541d4e00390d5076fdf53b6e49f7d923275a` |
 | Client | CoreGeth v1.12.23 (commit `10f1ea745`) |
@@ -24,9 +24,9 @@ genesis and bootnode configuration.
 
 | Service | URL |
 |---|---|
-| JSON-RPC | https://rpc.ethereum-2.org |
-| Block explorer | https://explorer.ethereum-2.org |
-| Network stats | https://stats.ethereum-2.org |
+| JSON-RPC | https://rpc.ethereum1.org |
+| Block explorer | https://explorer.ethereum1.org |
+| Network stats | https://stats.ethereum1.org |
 
 Public bootnode (discovery anchor):
 
@@ -39,7 +39,7 @@ enode://6ec5f44befef4af2155caf82205bdab46677c64457bbbb95758ca50407352c19d7b61135
 ### Option A — Docker (recommended, any OS)
 
 ```bash
-git clone https://github.com/ethereum-2/mainnet.git
+git clone https://github.com/ethereum-1/mainnet.git
 cd mainnet
 cp .env.example .env
 docker compose up -d
@@ -47,14 +47,14 @@ docker compose logs -f          # watch it init genesis and start syncing
 ```
 
 The first boot builds CoreGeth from the exact pinned commit, writes the genesis state,
-and connects to the bootnode automatically. Data persists in the `ethereum2-data` Docker
+and connects to the bootnode automatically. Data persists in the `ethereum1-data` Docker
 volume. JSON-RPC is **off** by default — set `RPC_ENABLED=true` in `.env` to expose
 `eth,net,web3` on `127.0.0.1:8545`.
 
 ### Option B — native (Linux/amd64)
 
 ```bash
-git clone https://github.com/ethereum-2/mainnet.git
+git clone https://github.com/ethereum-1/mainnet.git
 cd mainnet
 ./scripts/install-geth.sh        # downloads the client + verifies sha256
 ./scripts/init-node.sh           # writes genesis state
@@ -64,7 +64,7 @@ cd mainnet
 Prefer to build the client yourself? Build
 [CoreGeth](https://github.com/etclabscore/core-geth) at commit `10f1ea745`
 (`make geth`) and point `GETH=/path/to/geth` at the scripts. For an always-on service,
-see [`systemd/ethereum2-node.service`](systemd/ethereum2-node.service).
+see [`systemd/ethereum1-node.service`](systemd/ethereum1-node.service).
 
 Full walkthrough, including how to safely expose RPC: [docs/RUN-A-NODE.md](docs/RUN-A-NODE.md).
 
@@ -72,11 +72,11 @@ Full walkthrough, including how to safely expose RPC: [docs/RUN-A-NODE.md](docs/
 
 | Field | Value |
 |---|---|
-| Network name | Ethereum-2 |
-| New RPC URL | https://rpc.ethereum-2.org |
+| Network name | Ethereum1 |
+| New RPC URL | https://rpc.ethereum1.org |
 | Chain ID | 588588 |
-| Currency symbol | ETH2 |
-| Block explorer | https://explorer.ethereum-2.org |
+| Currency symbol | ETH1 |
+| Block explorer | https://explorer.ethereum1.org |
 
 Step-by-step: [docs/CONNECT-WALLET.md](docs/CONNECT-WALLET.md).
 
@@ -86,7 +86,7 @@ The genesis is the network's source of truth. Initializing it must print the gen
 hash above:
 
 ```bash
-geth --datadir /tmp/eth2-verify init genesis.json   # -> ...Successfully wrote genesis state ... hash=10c89f..23275a
+geth --datadir /tmp/eth1-verify init genesis.json   # -> ...Successfully wrote genesis state ... hash=10c89f..23275a
 ```
 
 ## What's in here

@@ -1,4 +1,4 @@
-# Running an Ethereum-2 node
+# Running an Ethereum1 node
 
 This guide covers both boot paths in depth and how to expose JSON-RPC safely.
 
@@ -12,7 +12,7 @@ This guide covers both boot paths in depth and how to expose JSON-RPC safely.
 ## Path A — Docker
 
 ```bash
-git clone https://github.com/ethereum-2/mainnet.git
+git clone https://github.com/ethereum-1/mainnet.git
 cd mainnet
 cp .env.example .env
 docker compose up -d
@@ -49,10 +49,10 @@ docker compose exec node geth attach /data/geth.ipc   # JS console (eth.blockNum
 ## Path B — native (Linux/amd64)
 
 ```bash
-git clone https://github.com/ethereum-2/mainnet.git
+git clone https://github.com/ethereum-1/mainnet.git
 cd mainnet
 ./scripts/install-geth.sh      # -> ./bin/geth (sha256-verified)
-./scripts/init-node.sh         # writes genesis state into ./ethereum2-data
+./scripts/init-node.sh         # writes genesis state into ./ethereum1-data
 ./scripts/run-node.sh          # runs in the foreground
 ```
 
@@ -64,14 +64,14 @@ Pass extra flags through `run-node.sh`, e.g. enable a localhost RPC:
 
 ### Run it as a service
 
-Edit [`systemd/ethereum2-node.service`](../systemd/ethereum2-node.service), replacing
+Edit [`systemd/ethereum1-node.service`](../systemd/ethereum1-node.service), replacing
 `__USER__` and `__INSTALL_DIR__` with your user and the absolute path to this clone:
 
 ```bash
-sudo cp systemd/ethereum2-node.service /etc/systemd/system/
+sudo cp systemd/ethereum1-node.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now ethereum2-node
-journalctl -u ethereum2-node -f
+sudo systemctl enable --now ethereum1-node
+journalctl -u ethereum1-node -f
 ```
 
 ### Build the client yourself
@@ -90,7 +90,7 @@ GETH=$(pwd)/build/bin/geth ../mainnet/scripts/run-node.sh
 - Only enable the modules you need (`eth,net,web3`). Do **not** expose
   `admin`, `personal`, `debug`, `txpool`, or `miner` publicly.
 - If you need a public endpoint, put a reverse proxy / allowlist in front — or just use
-  the hosted `https://rpc.ethereum-2.org`.
+  the hosted `https://rpc.ethereum1.org`.
 
 ## Troubleshooting
 
@@ -98,5 +98,5 @@ GETH=$(pwd)/build/bin/geth ../mainnet/scripts/run-node.sh
   Check peers with `geth attach` → `admin.peers`.
 - **Wrong genesis / won't sync:** the init must print `hash=10c89f..23275a`. If it differs,
   your `genesis.json` was modified — re-clone.
-- **Stuck height:** compare against the explorer or `https://rpc.ethereum-2.org`
+- **Stuck height:** compare against the explorer or `https://rpc.ethereum1.org`
   (`eth_blockNumber`).

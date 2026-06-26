@@ -1,4 +1,4 @@
-# Ethereum-2 full node — one command to boot:
+# Ethereum1 full node — one command to boot:
 #
 #   cp .env.example .env && docker compose up -d
 #
@@ -6,8 +6,8 @@
 services:
   node:
     build: .
-    image: ethereum-2/node:1.12.23
-    container_name: ethereum2-node
+    image: ethereum-1/node:1.12.23
+    container_name: ethereum1-node
     restart: unless-stopped
     env_file: .env
     stop_grace_period: 3m
@@ -18,7 +18,7 @@ services:
       # JSON-RPC — published to localhost only. Only reachable when RPC_ENABLED=true.
       - "127.0.0.1:${RPC_PORT:-8545}:${RPC_PORT:-8545}"
     volumes:
-      - ethereum2-data:/data
+      - ethereum1-data:/data
 
 volumes:
-  ethereum2-data:
+  ethereum1-data:

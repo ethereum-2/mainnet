@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the ethereum-2 node client (CoreGeth) and verify its checksum.
+# Download the ethereum1 node client (CoreGeth) and verify its checksum.
 # Linux/amd64 prebuilt binary only. For other platforms use Docker (recommended)
 # or build CoreGeth from source — see docs/RUN-A-NODE.md.
 set -euo pipefail
@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 REL_TAG="${REL_TAG:-client-coregeth-v1.12.23}"
 ASSET="geth-linux-amd64"
 EXPECTED_SHA="8a70993cc46977ba320d6fcae28aee5573d2af6f2f2128ff8eea2ca217bfb9e6"
-URL="https://github.com/ethereum-2/mainnet/releases/download/${REL_TAG}/${ASSET}"
+URL="https://github.com/ethereum-1/mainnet/releases/download/${REL_TAG}/${ASSET}"
 
 os="$(uname -s)"; arch="$(uname -m)"
 if [ "$os" != "Linux" ] || [ "$arch" != "x86_64" ]; then

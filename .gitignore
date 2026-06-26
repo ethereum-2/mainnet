@@ -8,7 +8,7 @@ keystore/
 *password*
 
 # --- node runtime data ---
-ethereum2-data/
+ethereum1-data/
 data/
 *.ipc
 

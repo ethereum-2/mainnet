@@ -1,6 +1,6 @@
-# Ethereum-2 node image.
+# Ethereum1 node image.
 #
-# Builds CoreGeth from the exact commit the ethereum-2 mainnet runs in production
+# Builds CoreGeth from the exact commit the ethereum1 mainnet runs in production
 # (10f1ea745 — the v1.12.22 release merge; the binary self-reports 1.12.23-unstable).
 # Building from source keeps the image trust-minimized and cross-architecture.
 
