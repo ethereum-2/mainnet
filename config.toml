@@ -1,4 +1,4 @@
-# Ethereum1 mainnet — full node configuration (CoreGeth)
+# Ethereum I mainnet — full node configuration (CoreGeth)
 # Safe to use as-is. Command-line flags (and the Docker entrypoint) override
 # anything set here. RPC is OFF by default; see docs/RUN-A-NODE.md to enable it.
 

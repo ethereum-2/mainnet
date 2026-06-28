@@ -1,4 +1,4 @@
-# Ethereum1 node image.
+# Ethereum I node image.
 #
 # Builds CoreGeth from the exact commit the ethereum1 mainnet runs in production
 # (10f1ea745 — the v1.12.22 release merge; the binary self-reports 1.12.23-unstable).

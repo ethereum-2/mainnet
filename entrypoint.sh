@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Ethereum1 node container entrypoint.
+# Ethereum I node container entrypoint.
 # Idempotent: initializes the genesis state on first boot, then runs geth.
 set -e
 

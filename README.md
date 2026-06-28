@@ -1,9 +1,9 @@
-# Ethereum1 — mainnet node package
+# Ethereum I — mainnet node package
 
-Everything you need to **run a node on the Ethereum1 network** and sync the chain from
+Everything you need to **run a node on the Ethereum I network** and sync the chain from
 genesis. Clone it, run one command, and you're a peer.
 
-Ethereum1 is a custom Proof-of-Work EVM blockchain. The node software is
+Ethereum I is a custom Proof-of-Work EVM blockchain. The node software is
 [CoreGeth](https://github.com/etclabscore/core-geth) (unmodified) plus this network's
 genesis and bootnode configuration.
 
@@ -72,7 +72,7 @@ Full walkthrough, including how to safely expose RPC: [docs/RUN-A-NODE.md](docs/
 
 | Field | Value |
 |---|---|
-| Network name | Ethereum1 |
+| Network name | Ethereum I |
 | New RPC URL | https://rpc.ethereum1.org |
 | Chain ID | 588588 |
 | Currency symbol | ETH1 |

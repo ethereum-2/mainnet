@@ -1,13 +1,13 @@
-# Connect a wallet to Ethereum1
+# Connect a wallet to Ethereum I
 
-Ethereum1 is an EVM chain, so any Ethereum-compatible wallet works once you add the
+Ethereum I is an EVM chain, so any Ethereum-compatible wallet works once you add the
 network.
 
 ## Network details
 
 | Field | Value |
 |---|---|
-| Network name | Ethereum1 |
+| Network name | Ethereum I |
 | New RPC URL | `https://rpc.ethereum1.org` |
 | Chain ID | `588588` |
 | Currency symbol | `ETH1` |
@@ -17,7 +17,7 @@ network.
 
 1. Open MetaMask → network dropdown → **Add network** → **Add a network manually**.
 2. Fill in the values from the table above.
-3. **Save**, then switch to **Ethereum1**.
+3. **Save**, then switch to **Ethereum I**.
 
 Your existing Ethereum address works as-is — the same key controls your address on every
 EVM chain. Balances and history are per-chain.

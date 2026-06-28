@@ -1,4 +1,4 @@
-# Running an Ethereum1 node
+# Running an Ethereum I node
 
 This guide covers both boot paths in depth and how to expose JSON-RPC safely.
 

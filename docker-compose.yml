@@ -1,4 +1,4 @@
-# Ethereum1 full node — one command to boot:
+# Ethereum I full node — one command to boot:
 #
 #   cp .env.example .env && docker compose up -d
 #

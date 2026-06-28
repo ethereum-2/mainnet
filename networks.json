@@ -1,11 +1,11 @@
 {
-  "name": "Ethereum1",
+  "name": "Ethereum I",
   "chain": "ETH1",
   "shortName": "eth1",
   "chainId": 588588,
   "networkId": 588588,
   "consensus": "pow-ethash",
-  "nativeCurrency": { "name": "Ethereum1", "symbol": "ETH1", "decimals": 18 },
+  "nativeCurrency": { "name": "Ethereum I", "symbol": "ETH1", "decimals": 18 },
   "rpc": ["https://rpc.ethereum1.org"],
   "faucets": [],
   "infoURL": "https://ethereum1.org",
